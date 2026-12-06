@@ -1,4 +1,6 @@
-const TARGET_TEMPERATURE = 0;
+export const TARGET_TEMPERATURE = Number(
+  process.env.TARGET_TEMPERATURE_C ?? -20
+);
 
 const TURN_ON_TEMPERATURE = -19;
 const TURN_OFF_TEMPERATURE = -20.5;

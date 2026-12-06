@@ -135,6 +135,23 @@ h2 {
   gap: 22px;
 }
 
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.telemetry-strip > div {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.telemetry-strip span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.telemetry-strip strong { font-size: clamp(25px, 3vw, 38px); font-variant-numeric: tabular-nums; }
+.telemetry-strip small { margin-left: 5px; color: var(--muted); }
+
 .temperature-panel,
 .pump-panel {
   min-width: 0;
@@ -478,6 +495,49 @@ h2 {
   display: none;
 }
 
+.hidden { display: none !important; }
+
+.screen {
+  min-height: 100vh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.wide-screen { max-width: 1400px; display: grid; align-content: start; gap: 22px; }
+.data-card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.large-status { margin-bottom: 8px; font-size: 22px; font-weight: 700; }
+.muted { color: var(--muted); }
+.text-link { color: var(--accent); text-decoration: none; }
+.compact-nav { min-height: 46px; padding: 0 20px; }
+.chart-wrap { width: 100%; overflow: hidden; }
+.chart-wrap canvas { width: 100%; height: auto; min-height: 260px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 22px; margin: 10px 0 16px; color: var(--muted); }
+.chart-legend span::before { content: ""; display: inline-block; width: 18px; height: 4px; margin: 0 7px 3px 0; border-radius: 3px; }
+.temp-key::before { background: #50a9ff; }
+.pump-key::before { background: #56d890; }
+.power-key::before { background: #ffbd5b; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; color: var(--muted); }
+.setting-row select { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-light); color: var(--text); font: inherit; }
+
+.screen-sleep {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #000;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.screen-sleep span {
+  color: #0d1117;
+  font-size: clamp(22px, 4vw, 48px);
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+
 .modal-card {
   width: min(520px, 100%);
 
@@ -578,6 +638,8 @@ button:active {
   .inventory-actions {
     grid-template-columns: 1fr;
   }
+
+  .telemetry-strip { grid-template-columns: 1fr 1fr; }
 
   .footer {
     gap: 16px;

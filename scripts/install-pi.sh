@@ -42,6 +42,7 @@ fi
 usermod -aG gpio,i2c "$SERVICE_USER"
 
 echo "Installing project dependencies and building the dashboard..."
+chmod +x "$PROJECT_DIR/scripts/hardware-check.sh" "$PROJECT_DIR/scripts/start-kiosk.sh"
 runuser -u "$SERVICE_USER" -- python3 -m venv --system-site-packages "$PROJECT_DIR/.venv"
 runuser -u "$SERVICE_USER" -- "$PROJECT_DIR/.venv/bin/python" -m pip install --upgrade pip
 runuser -u "$SERVICE_USER" -- "$PROJECT_DIR/.venv/bin/pip" install -r "$PROJECT_DIR/requirements.txt"
@@ -70,6 +71,11 @@ EnvironmentFile=$PROJECT_DIR/config/project-freeze.env
 Environment=NODE_ENV=production
 Environment=PYTHON_BIN=$PROJECT_DIR/.venv/bin/python3
 Environment=INVENTORY_FILE=$PROJECT_DIR/data/inventory.json
+Environment=RFID_FILE=$PROJECT_DIR/data/rfid-tags.json
+Environment=RFID_EVENTS_FILE=$PROJECT_DIR/data/rfid-events.csv
+Environment=TELEMETRY_FILE=$PROJECT_DIR/data/telemetry.csv
+Environment=TEST_STATE_FILE=$PROJECT_DIR/data/test-state.json
+Environment=TEST_SESSIONS_DIR=$PROJECT_DIR/data/test-sessions
 ExecStart=/usr/bin/node $PROJECT_DIR/dist/index.js
 Restart=on-failure
 RestartSec=5

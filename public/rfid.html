@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>RFID Inventory · Project Freeze</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="rfid-page" class="screen wide-screen">
+    <header><p class="eyebrow">STORAGE</p><h1>RFID Inventory</h1></header>
+    <section class="data-card">
+      <p class="panel-label">READER STATUS</p>
+      <p id="rfid-reader-status" class="large-status">Waiting for reader…</p>
+      <p class="muted">Place a tag on the reader, then name the food below. After assignment, each new tap toggles that item in or out.</p>
+    </section>
+    <form id="rfid-form" class="food-form data-card">
+      <label for="rfid-uid">Last scanned tag UID</label><input id="rfid-uid" readonly placeholder="Scan a tag">
+      <label for="rfid-name">Food name</label><input id="rfid-name" maxlength="80" required>
+      <label for="rfid-quantity">Quantity</label><input id="rfid-quantity" type="number" min="1" step="1" value="1" required>
+      <p id="form-message" class="form-message" role="alert"></p>
+      <div class="inventory-actions"><button class="primary-button" type="submit">Assign Tag</button><button id="Back" class="secondary-button" type="button">Back</button></div>
+    </form>
+    <section class="data-card"><div class="section-heading"><h2>Assigned Tags</h2><a class="text-link" href="/api/rfid/events/export">Download scan events</a></div><div id="rfid-tags" class="inventory-list"></div></section>
+  </main>
+  <div id="screen-sleep" class="screen-sleep hidden"><span>PROJECT FREEZE</span></div>
+  <script src="app.js"></script>
+</body>
+</html>

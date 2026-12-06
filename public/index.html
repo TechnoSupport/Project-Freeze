@@ -71,6 +71,13 @@
 
     </section>
 
+    <section class="telemetry-strip">
+      <div><span>Voltage</span><strong id="power-voltage">--</strong><small>V</small></div>
+      <div><span>Current</span><strong id="power-current">--</strong><small>A</small></div>
+      <div><span>Power</span><strong id="power-watts">--</strong><small>W</small></div>
+      <div><span>Test energy</span><strong id="energy-wh">--</strong><small>Wh</small></div>
+    </section>
+
     <section class="inventory-section">
 
       <div class="section-heading">
@@ -94,6 +101,14 @@
       </div>
 
       <div class="inventory-actions">
+        <button id="rfid-food" class="primary-button">
+          Assign RFID Tag
+        </button>
+
+        <button id="data-view" class="secondary-button">
+          Data &amp; Graphs
+        </button>
+
         <button id="add-food" class="primary-button">
           <span class="button-icon">+</span>
           Add Food
@@ -145,6 +160,16 @@
         Restart or safely shut down the Project Freeze computer.
       </p>
 
+      <label class="setting-row" for="screen-timeout">
+        <span>Dim screen after</span>
+        <select id="screen-timeout">
+          <option value="60000">1 minute</option>
+          <option value="300000" selected>5 minutes</option>
+          <option value="900000">15 minutes</option>
+          <option value="0">Never</option>
+        </select>
+      </label>
+
       <div class="system-actions">
 
         <button id="reboot" class="system-button">
@@ -159,6 +184,10 @@
 
     </div>
 
+  </div>
+
+  <div id="screen-sleep" class="screen-sleep hidden" aria-label="Tap to wake">
+    <span>PROJECT FREEZE</span>
   </div>
 
   <script src="app.js"></script>

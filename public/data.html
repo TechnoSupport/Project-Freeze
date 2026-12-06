@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Data &amp; Graphs · Project Freeze</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="data-page" class="screen wide-screen">
+    <header class="topbar"><div><p class="eyebrow">TESTING</p><h1>Data &amp; Graphs</h1></div><button id="Back" class="secondary-button compact-nav" type="button">Dashboard</button></header>
+    <section class="telemetry-strip">
+      <div><span>Temperature</span><strong id="data-temp">--</strong><small>°C</small></div>
+      <div><span>Pump command</span><strong id="data-pump">--</strong><small>% PWM</small></div>
+      <div><span>Total power</span><strong id="data-power">--</strong><small>W</small></div>
+      <div><span>Energy</span><strong id="data-energy">--</strong><small>Wh</small></div>
+    </section>
+    <section class="data-card">
+      <div class="section-heading"><div><p class="eyebrow">LIVE HISTORY</p><h2>Last 20 minutes</h2></div><span id="graph-message" class="muted">Loading…</span></div>
+      <div class="chart-wrap"><canvas id="telemetry-chart" width="1200" height="430"></canvas></div>
+      <div class="chart-legend"><span class="temp-key">Temperature °C</span><span class="pump-key">Commanded PWM %</span><span class="power-key">Power W</span></div>
+      <p class="muted">Pump percentage is the commanded PWM duty. Measured RPM is unavailable unless a tachometer is added.</p>
+    </section>
+    <section class="data-card">
+      <div class="section-heading"><div><p class="eyebrow">TEST SESSION</p><h2 id="test-state">Not recording a named test</h2></div></div>
+      <div class="inventory-actions">
+        <button id="start-test" class="primary-button">Start Test</button><button id="stop-test" class="danger-button">Stop Test</button>
+        <a class="secondary-button" href="/api/telemetry/export">Download all telemetry</a><a id="session-download" class="secondary-button hidden" href="#">Download test CSV</a>
+      </div>
+    </section>
+  </main>
+  <div id="screen-sleep" class="screen-sleep hidden"><span>PROJECT FREEZE</span></div>
+  <script src="app.js"></script>
+</body>
+</html>

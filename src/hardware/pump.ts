@@ -1,5 +1,6 @@
 import { execFile } from "child_process";
 import path from "path";
+import { withI2cLock } from "./i2cLock";
 
 const python = process.env.PYTHON_BIN || "python3";
 const pumpScript = path.resolve(process.cwd(), "src/hardware/pump.py");
@@ -14,7 +15,7 @@ function runPump(
   command: "set" | "get",
   value?: number
 ): Promise<number> {
-  return new Promise((resolve, reject) => {
+  return withI2cLock(() => new Promise((resolve, reject) => {
     const args = [pumpScript, command];
 
     if (value !== undefined) {
@@ -44,7 +45,7 @@ function runPump(
         }
       }
     );
-  });
+  }));
 }
 
 export function setPumpSpeed(percent: number): Promise<number> {
